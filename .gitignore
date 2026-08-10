@@ -1,0 +1,23 @@
+# Credenciais - nunca versionar
+.env
+
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Artefatos do Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Dados intermediarios da coleta (o CSV final e versionado; o resto, nao)
+data/raw/repositories.jsonl
+data/raw/checkpoint.json
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

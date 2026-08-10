@@ -1,0 +1,194 @@
+{
+  "laboratorio": "Lab01 - Caracteristicas de repositorios populares + Setup do Kanban",
+  "instrucoes": [
+    "Substitua 'integrante-a', 'integrante-b' e 'integrante-c' pelos logins reais do GitHub antes de rodar o script.",
+    "Os tres integrantes precisam ser colaboradores do repositorio para poderem receber atribuicao.",
+    "Os rotulos usados aqui devem existir no repositorio (Issues -> Labels); os que faltarem sao ignorados.",
+    "Divisao das RQs: A -> RQ01 e RQ02 | B -> RQ03 e RQ04 | C -> RQ05, RQ06 e RQ07.",
+    "Rode 'python -m src.bootstrap_issues --repo DONO/REPO --project NUMERO' para simular antes de aplicar."
+  ],
+  "tarefas": [
+    {
+      "titulo": "Configurar repositorio e ambiente de desenvolvimento",
+      "descricao": "Criar o repositorio publico do grupo, subir a estrutura do projeto, adicionar os tres integrantes como colaboradores e documentar no README como preparar o ambiente (ambiente virtual, requirements.txt e arquivo .env a partir do .env.example).\n\nCriterio de pronto: os tres integrantes conseguem rodar `python -m src.validate_sample` na propria maquina.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-1", "processo"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "Criar o GitHub Projects (v2) com colunas e limite de WIP",
+      "descricao": "Criar o Project v2 vinculado ao repositorio do grupo, configurar o campo Status com as colunas Backlog, To Do, Doing, Review, Done e Blocked, e definir o limite de trabalho em andamento da coluna Doing.\n\nCriterio de pronto: quadro acessivel pelos tres integrantes, limite visivel na coluna Doing e decisao registrada em docs/PROCESSO_KANBAN.md.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "sprint-1", "processo"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "Implementar o cliente GraphQL proprio para a API do GitHub",
+      "descricao": "Escrever o cliente HTTP que envia as consultas GraphQL usando apenas a biblioteca padrao, com autenticacao por token, nova tentativa com espera exponencial em falhas transitorias e leitura da janela de limite de requisicoes.\n\nRestricao do enunciado: nao e permitido usar biblioteca de terceiros que consulte a API do GitHub.\n\nCriterio de pronto: uma consulta simples retorna dados e o cliente sobrevive a um erro 502 simulado.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-1", "coleta"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "Escrever a consulta GraphQL com todas as metricas das 7 RQs",
+      "descricao": "Montar o documento GraphQL de busca ordenada por estrelas, trazendo em uma unica consulta todos os campos necessarios: createdAt (RQ01), pullRequests em estado MERGED (RQ02), releases (RQ03), updatedAt e pushedAt (RQ04), primaryLanguage (RQ05 e RQ07) e a contagem total e fechada de issues (RQ06).\n\nCriterio de pronto: a consulta retorna 100 repositorios sem erro e sem campo faltando.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-1", "coleta"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "RQ01 e RQ02: extrair e validar idade e pull requests aceitas",
+      "descricao": "Implementar o calculo da idade a partir de createdAt e a extracao do total de pull requests aceitas. Validar em uma amostra de 5 a 10 repositorios com `python -m src.validate_sample --tamanho 8`, conferindo os valores contra a pagina do repositorio no GitHub.\n\nCriterio de pronto: as regras de consistencia das RQ01 e RQ02 passam e a conferencia manual bate com o site.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-1", "coleta"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "RQ03 e RQ04: extrair e validar releases e tempo de atualizacao",
+      "descricao": "Implementar a extracao do total de releases e o calculo do tempo desde a ultima atualizacao. Decidir e justificar o campo usado como metrica principal (updatedAt ou pushedAt) e registrar a decisao na metodologia do relatorio. Validar em uma amostra de 5 a 10 repositorios.\n\nCriterio de pronto: as regras de consistencia das RQ03 e RQ04 passam e a escolha do campo esta justificada por escrito.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "sprint-1", "coleta"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "RQ05 e RQ06: extrair e validar linguagem primaria e razao de issues",
+      "descricao": "Implementar a extracao da linguagem primaria e o calculo da razao entre issues fechadas e total de issues. Tratar explicitamente os dois casos de borda: repositorio sem linguagem declarada e repositorio sem nenhuma issue. Validar em uma amostra de 5 a 10 repositorios.\n\nCriterio de pronto: as regras de consistencia das RQ05 e RQ06 passam, incluindo a checagem de que fechadas mais abertas igualam o total.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-1", "coleta"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "Definir e documentar a fonte de 'linguagens mais populares'",
+      "descricao": "Escolher a fonte de referencia usada nas RQ05 e RQ07 (TIOBE, GitHut ou Octoverse), registrar em data/reference/linguagens_populares.json com URL e data de consulta, e justificar a escolha na metodologia.\n\nA mesma referencia precisa valer para todo o laboratorio.\n\nCriterio de pronto: arquivo de referencia preenchido e citado no relatorio.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-1", "documentacao"],
+      "coluna": "To Do"
+    },
+    {
+      "titulo": "Implementar paginacao da consulta ate 1000 repositorios",
+      "descricao": "Estender a coleta para percorrer as paginas da busca usando cursor, respeitando o teto de 1000 resultados da API de busca do GitHub, com reducao automatica do tamanho de pagina quando o servidor devolver erro de tempo limite.\n\nCriterio de pronto: `python -m src.collect_repos --limit 1000` termina com 1000 registros.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "sprint-2", "coleta"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Gravar checkpoint e permitir retomar a coleta interrompida",
+      "descricao": "Persistir cada pagina em disco assim que ela chega e guardar o cursor atual, de forma que uma coleta interrompida possa continuar de onde parou com a opcao --resume, sem refazer requisicoes ja pagas.\n\nCriterio de pronto: interromper a coleta no meio e retomar produz o mesmo resultado final.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "sprint-2", "coleta"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Exportar os dados coletados para CSV",
+      "descricao": "Gerar o CSV com uma linha por repositorio, contendo os campos brutos e as metricas derivadas, com codificacao que abra corretamente em planilha e sem quebrar linhas em descricoes com virgula ou aspas.\n\nCriterio de pronto: data/processed/repositories.csv abre no Excel e no pandas com o mesmo numero de linhas.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-2", "coleta"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "RQ01 e RQ02: conferir consistencia nos 1000 repositorios",
+      "descricao": "Analisar distribuicao, valores extremos e valores ausentes das metricas de idade e pull requests aceitas no conjunto completo. Registrar na Issue o que chamou atencao (por exemplo, repositorios com data de criacao muito recente no topo do ranking).\n\nCriterio de pronto: comentario na Issue com as observacoes e nenhum valor ausente inexplicado.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-2", "analise"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "RQ03 e RQ04: conferir consistencia nos 1000 repositorios",
+      "descricao": "Analisar distribuicao, valores extremos e valores ausentes do total de releases e do tempo desde a ultima atualizacao. Verificar em particular quantos repositorios tem zero releases e se isso se concentra em algum tipo de projeto.\n\nCriterio de pronto: comentario na Issue com as observacoes e nenhum valor ausente inexplicado.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "sprint-2", "analise"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "RQ05 e RQ06: conferir consistencia nos 1000 repositorios",
+      "descricao": "Analisar a distribuicao de linguagens primarias e da razao de issues fechadas no conjunto completo. Quantificar os repositorios sem linguagem declarada e sem nenhuma issue, e decidir como eles entram (ou nao) em cada analise.\n\nCriterio de pronto: comentario na Issue com as observacoes e a decisao de tratamento registrada na metodologia.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-2", "analise"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Escrever as hipoteses informais das RQ01 e RQ02",
+      "descricao": "Redigir a hipotese informal de cada questao antes de olhar os resultados agregados, com o raciocinio por tras dela e um criterio numerico que a torne verificavel.\n\nCriterio de pronto: hipoteses registradas em src/analyze.py (funcao build_hypotheses) e na introducao do relatorio.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-2", "documentacao"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Escrever as hipoteses informais das RQ03 e RQ04",
+      "descricao": "Redigir a hipotese informal de cada questao antes de olhar os resultados agregados, com o raciocinio por tras dela e um criterio numerico que a torne verificavel.\n\nCriterio de pronto: hipoteses registradas em src/analyze.py (funcao build_hypotheses) e na introducao do relatorio.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "sprint-2", "documentacao"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Escrever as hipoteses informais das RQ05, RQ06 e RQ07",
+      "descricao": "Redigir a hipotese informal de cada questao antes de olhar os resultados agregados, com o raciocinio por tras dela e um criterio numerico que a torne verificavel.\n\nCriterio de pronto: hipoteses registradas em src/analyze.py (funcao build_hypotheses) e na introducao do relatorio.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-2", "documentacao"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Primeira versao do relatorio: introducao e metodologia",
+      "descricao": "Escrever as secoes de introducao (com as hipoteses informais consolidadas dos tres integrantes) e de metodologia de coleta, descrevendo a consulta, o criterio de selecao da amostra, o tratamento de valores ausentes e as limitacoes conhecidas.\n\nCriterio de pronto: docs/RELATORIO.md com as secoes 1 e 2 completas.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-2", "documentacao"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Exportar o primeiro snapshot do quadro (Lab01S02)",
+      "descricao": "Rodar o script de snapshot ao final da sprint, versionar o CSV gerado e conferir o diagnostico: nenhum cartao rascunho, nenhuma Issue sem responsavel e limite de WIP respeitado.\n\nComando: python -m src.project_snapshot --owner DONO --number NUMERO --sprint Lab01S02\n\nCriterio de pronto: CSV em data/snapshots/ versionado e diagnostico sem alertas.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-2", "processo"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Calcular as estatisticas descritivas das 7 RQs",
+      "descricao": "Implementar o calculo dos valores medianos, quartis e contagens por categoria de cada questao de pesquisa, exportando uma tabela por RQ e um resumo consolidado.\n\nA mediana e a medida principal por causa da assimetria das distribuicoes; a media entra apenas como contraste.\n\nCriterio de pronto: `python -m src.analyze` gera todas as tabelas em results/tables/.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "sprint-3", "analise"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Gerar os graficos das RQ01 a RQ04",
+      "descricao": "Produzir as figuras de distribuicao de idade, pull requests aceitas, releases e tempo desde a ultima atualizacao, escolhendo a escala do eixo conforme a amplitude dos dados e marcando a mediana em cada uma.\n\nCriterio de pronto: quatro figuras legiveis em results/figures/, referenciadas no relatorio.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "sprint-3", "analise"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Gerar os graficos das RQ05 a RQ07",
+      "descricao": "Produzir a distribuicao de linguagens primarias (destacando as que estao no top 10 da referencia), a distribuicao da razao de issues fechadas e as comparacoes por linguagem da RQ07.\n\nCriterio de pronto: figuras em results/figures/ referenciadas no relatorio.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-3", "analise"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "RQ07: comparar linguagens populares com as demais",
+      "descricao": "Segmentar as metricas das RQ02, RQ03 e RQ04 por linguagem primaria e comparar o grupo das linguagens do top 10 da referencia com o grupo das demais, usando teste nao parametrico e medida de tamanho de efeito (a distribuicao das metricas e assimetrica demais para testes que assumem normalidade).\n\nCriterio de pronto: tabela comparativa com mediana por grupo, valor-p e tamanho de efeito.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "sprint-3", "analise"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Escrever a discussao: hipotese contra resultado",
+      "descricao": "Para cada uma das sete questoes, confrontar a hipotese informal com o valor observado e explicar as divergencias. Hipotese refutada nao e erro: a explicacao do porque e o que vale nota.\n\nCriterio de pronto: secao 4 do relatorio cobrindo as sete RQs.",
+      "responsavel": "integrante-a",
+      "labels": ["lab01", "relatorio-final", "documentacao"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Escrever a secao 'Configuracao do processo' e anexar o print do quadro",
+      "descricao": "Descrever a estrutura do GitHub Projects (colunas e politica de WIP com justificativa), anexar o print do quadro ao final do laboratorio mostrando o fluxo completo e incluir os links do repositorio e do Project.\n\nCriterio de pronto: secao 5 do relatorio completa, com a imagem em docs/imagens/ e os links preenchidos.",
+      "responsavel": "integrante-b",
+      "labels": ["lab01", "relatorio-final", "documentacao"],
+      "coluna": "Backlog"
+    },
+    {
+      "titulo": "Revisao final e entrega do Lab01",
+      "descricao": "Revisar o relatorio inteiro, conferir que todos os numeros citados no texto batem com os arquivos gerados pelos scripts, verificar que todos os commits referenciam Issues, exportar o snapshot final do quadro e fazer a entrega.\n\nCriterio de pronto: relatorio revisado pelos tres integrantes e entrega feita dentro do prazo.",
+      "responsavel": "integrante-c",
+      "labels": ["lab01", "relatorio-final", "documentacao"],
+      "coluna": "Backlog"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "fonte": "GitHub Octoverse 2024 - The state of open source and rise of AI in 2024",
+  "url": "https://github.blog/news-insights/octoverse/octoverse-2024/",
+  "criterio": "Top 10 linguagens por numero de contribuidores em repositorios publicos e privados do GitHub, secao 'The most popular programming languages'.",
+  "observacao": "Referencia unica adotada para as RQ05 e RQ07 em todo o Laboratorio 01. O Octoverse foi escolhido por medir uso dentro da propria plataforma de onde a amostra e extraida, o que evita comparar populacoes diferentes (como faria o TIOBE, baseado em volume de busca na web). Caso o grupo atualize a edicao do relatorio-fonte, atualize tambem os campos 'fonte', 'url' e 'consultado_em' e refaca a analise das RQ05 e RQ07.",
+  "consultado_em": "2026-08-08",
+  "top_10": [
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "Java",
+    "C#",
+    "C++",
+    "PHP",
+    "Shell",
+    "C",
+    "Go"
+  ]
+}
